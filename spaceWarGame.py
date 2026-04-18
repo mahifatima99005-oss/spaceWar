@@ -25,10 +25,10 @@ class Sprite(turtle.Turtle):
         self.penup()
         self.color(color)
         self.goto(startx, starty)
-        self.speed = 1
+        self.move_speed = 1
 
     def move(self):
-        self.fd(self.speed)
+        self.fd(self.move_speed)
 
         if self.xcor() > 290:
             self.setx(290)
@@ -55,7 +55,7 @@ class Player(Sprite):
     def __init__(self, shape, color, x, y):
         Sprite.__init__(self, shape, color, x, y)
         self.shapesize(0.6, 1.1)
-        self.speed = 2
+        self.move_speed = 2
 
     def turn_left(self):
         self.lt(30)
@@ -64,30 +64,30 @@ class Player(Sprite):
         self.rt(30)
 
     def accelerate(self):
-        if self.speed < 5:
-            self.speed += 1
+        if self.move_speed < 5:
+            self.move_speed += 1
 
     def decelerate(self):
-        if self.speed > 1:
-            self.speed -= 1
+        if self.move_speed > 1:
+            self.move_speed -= 1
 
 class Enemy(Sprite):
     def __init__(self, shape, color, x, y):
         Sprite.__init__(self, shape, color, x, y)
-        self.speed = 2
+        self.move_speed = 2
         self.setheading(random.randint(0, 360))
 
 class Ally(Sprite):
     def __init__(self, shape, color, x, y):
         Sprite.__init__(self, shape, color, x, y)
-        self.speed = 2
+        self.move_speed = 2
         self.setheading(random.randint(0, 360))
 
 class Missile(Sprite):
     def __init__(self, shape, color, x, y):
         Sprite.__init__(self, shape, color, x, y)
         self.shapesize(0.2, 0.4)
-        self.speed = 8
+        self.move_speed = 8
         self.status = "ready"
         self.goto(-1000, 1000)
 
@@ -103,7 +103,7 @@ class Missile(Sprite):
 
     def move(self):
         if self.status == "firing":
-            self.fd(self.speed)
+            self.fd(self.move_speed)
 
         if abs(self.xcor()) > 290 or abs(self.ycor()) > 290:
             self.goto(-1000, 1000)
@@ -160,6 +160,8 @@ game = Game()
 game.draw_border()
 game.show_status()
 
+screen = turtle.Screen()
+
 player = Player("triangle", "white", 0, 0)
 missile = Missile("triangle", "yellow", 0, 0)
 
@@ -167,12 +169,12 @@ enemies = [Enemy("circle", "red", random.randint(-200,200), random.randint(-200,
 allies = [Ally("square", "blue", random.randint(-200,200), random.randint(-200,200)) for _ in range(3)]
 particles = [Particle("circle", "orange", 0, 0) for _ in range(15)]
 
-turtle.onkey(player.turn_left, "Left")
-turtle.onkey(player.turn_right, "Right")
-turtle.onkey(player.accelerate, "Up")
-turtle.onkey(player.decelerate, "Down")
-turtle.onkey(missile.fire, "space")
-turtle.listen()
+screen.onkey(player.turn_left, "Left")
+screen.onkey(player.turn_right, "Right")
+screen.onkey(player.accelerate, "Up")
+screen.onkey(player.decelerate, "Down")
+screen.onkey(missile.fire, "space")
+screen.listen()
 
 while True:
     turtle.update()
